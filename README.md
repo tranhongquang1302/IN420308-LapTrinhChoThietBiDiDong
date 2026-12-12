@@ -8,3 +8,4 @@ Repository lưu trữ các bài thực hành học phần **IN420308 - Lập tr�
 | --- | --- | --- |
 | Buổi 1 | Tổng quan lập trình di động — Hello World ("Cà phê gần tôi") | [`buoi-1/`](./buoi-1) |
 | Buổi 2 | Ứng dụng Native và React cơ bản — `CafeCard`, Props & State | [`buoi-2/`](./buoi-2) |
+| Buổi 3 | Flexbox và bố cục — Theme tokens, Card layout & Responsive grid | [`buoi-3/`](./buoi-3) |
