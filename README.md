@@ -11,3 +11,4 @@ Repository lưu trữ các bài thực hành học phần **IN420308 - Lập tr�
 | Buổi 3 | Flexbox và bố cục — Theme tokens, Card layout & Responsive grid | [`buoi-3/`](./buoi-3) |
 | Buổi 4 | Điều hướng giữa các màn hình — Context, Stack & Bottom Tabs | [`buoi-4/`](./buoi-4) |
 | Buổi 5 | Hiển thị danh sách — API giả, FlatList, tìm kiếm, lọc, sắp xếp & làm mới | [`buoi-5/`](./buoi-5) |
+| Buổi 6 | Hiển thị tiến độ — Tải theo trang, SkeletonCard, ProgressBar & FeaturedCarousel | [`buoi-6/`](./buoi-6) |
