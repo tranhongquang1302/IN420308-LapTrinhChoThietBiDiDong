@@ -3,16 +3,18 @@ import { colors, radius } from '../theme';
 
 interface ChipProps {
   label: string;
+  accessibilityLabel?: string;
   active?: boolean;
   onPress: () => void;
 }
 
 // Small toggle button used for filters and sorting
-export default function Chip({ label, active, onPress }: ChipProps) {
+export default function Chip({ label, accessibilityLabel, active, onPress }: ChipProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={active === undefined ? undefined : { selected: active }}
+      accessibilityLabel={accessibilityLabel}
+      aria-selected={active}
       onPress={onPress}
       style={[styles.chip, active && styles.active]}
     >

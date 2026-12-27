@@ -28,7 +28,8 @@
         {
           "locationWhenInUsePermission": "Cho phép ứng dụng dùng vị trí để tìm quán cà phê gần bạn."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ]
   }
 }

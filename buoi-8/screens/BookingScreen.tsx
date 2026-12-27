@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import BookingDateTimeInput from '../components/BookingDateTimeInput';
 import Chip from '../components/Chip';
 import { useBookings } from '../context/BookingsContext';
 import { colors, radius, space } from '../theme';
@@ -45,7 +46,7 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [guests, setGuests] = useState(2);
-  const [when] = useState(() => new Date(Date.now() + HOUR_MS));
+  const [when, setWhen] = useState(() => new Date(Date.now() + HOUR_MS));
   const [note, setNote] = useState('');
   const [remind, setRemind] = useState(true);
   const [submittedAt, setSubmittedAt] = useState<number | null>(null);
@@ -122,9 +123,7 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
           </View>
         </Field>
         <Field label="Ngày giờ" error={errors.when}>
-          <Text style={styles.when}>
-            {when.toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}
-          </Text>
+          <BookingDateTimeInput value={when} onChange={setWhen} />
         </Field>
         <Field label="Ghi chú">
           <TextInput
@@ -164,7 +163,6 @@ const styles = StyleSheet.create({
   note: { minHeight: 90, textAlignVertical: 'top' },
   error: { color: colors.accent },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  when: { fontSize: 16, color: colors.ink },
   switchRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
