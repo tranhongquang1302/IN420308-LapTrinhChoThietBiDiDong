@@ -19,6 +19,17 @@ export interface CafeWithDistance extends Cafe {
   km?: number | null;
 }
 
+export interface Booking {
+  id: string;
+  cafe: Cafe;
+  name: string;
+  phone: string;
+  guests: number;
+  when: string; // ISO date string
+  note: string;
+  remind: boolean;
+}
+
 // Screens inside the stack of the first tab
 export type RootStackParamList = {
   Home: undefined;
