@@ -16,15 +16,24 @@ import ProgressBar from '../components/ProgressBar';
 import SkeletonCard from '../components/SkeletonCard';
 import { useFavorites } from '../context/FavoritesContext';
 import { TAGS } from '../data/cafes';
+import useUserLocation from '../hooks/useUserLocation';
 import { fetchCafesPage } from '../services/api';
 import { colors, radius, space } from '../theme';
-import type { Cafe, RootStackParamList } from '../types';
+import type { Cafe, CafeWithDistance, RootStackParamList } from '../types';
+import { distanceKm } from '../utils/distance';
 
 type HomeProps = NativeStackScreenProps<RootStackParamList, 'Home'>;
-type SortBy = 'rating' | 'name';
+type SortBy = 'rating' | 'name' | 'near';
+
+const compareCafes: Record<SortBy, (a: CafeWithDistance, b: CafeWithDistance) => number> = {
+  rating: (a, b) => b.rating - a.rating,
+  name: (a, b) => a.name.localeCompare(b.name, 'vi'),
+  near: (a, b) => (a.km ?? Number.MAX_VALUE) - (b.km ?? Number.MAX_VALUE),
+};
 
 export default function HomeScreen({ navigation }: HomeProps) {
   const { isFavorite, toggle } = useFavorites();
+  const { coords } = useUserLocation();
 
   // Four states of a data screen: loading, error, empty, data
   const [cafes, setCafes] = useState<Cafe[]>([]);
@@ -67,21 +76,21 @@ export default function HomeScreen({ navigation }: HomeProps) {
     load();
   }, [load]);
 
+  const cafesWithDistance = useMemo<CafeWithDistance[]>(
+    () => (coords ? cafes.map((cafe) => ({ ...cafe, km: distanceKm(coords, cafe) })) : cafes),
+    [cafes, coords]
+  );
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const filtered = cafes.filter((cafe) => {
+    const filtered = cafesWithDistance.filter((cafe) => {
       const matchesQuery = !q || cafe.name.toLowerCase().includes(q);
       const matchesTag = !tag || cafe.tags.includes(tag);
       return matchesQuery && matchesTag;
     });
 
-    const compare =
-      sortBy === 'rating'
-        ? (a: Cafe, b: Cafe) => b.rating - a.rating
-        : (a: Cafe, b: Cafe) => a.name.localeCompare(b.name, 'vi');
-
-    return filtered.sort(compare);
-  }, [cafes, query, tag, sortBy]);
+    return filtered.sort(compareCafes[sortBy]);
+  }, [cafesWithDistance, query, tag, sortBy]);
 
   const featured = useMemo(
     () => [...cafes].sort((a, b) => b.rating - a.rating).slice(0, 4),
@@ -149,6 +158,13 @@ export default function HomeScreen({ navigation }: HomeProps) {
           active={sortBy === 'name'}
           onPress={() => setSortBy('name')}
         />
+        {coords && (
+          <Chip
+            label="Gần tôi"
+            active={sortBy === 'near'}
+            onPress={() => setSortBy('near')}
+          />
+        )}
       </View>
     </View>
   );

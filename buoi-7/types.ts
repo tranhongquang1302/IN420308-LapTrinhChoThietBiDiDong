@@ -15,6 +15,10 @@ export interface Cafe {
   ratingCounts: number[];
 }
 
+export interface CafeWithDistance extends Cafe {
+  km?: number | null;
+}
+
 // Screens inside the stack of the first tab
 export type RootStackParamList = {
   Home: undefined;

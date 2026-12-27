@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { colors, radius, space } from '../theme';
-import type { Cafe } from '../types';
+import type { CafeWithDistance } from '../types';
 
 interface CafeCardProps {
-  cafe: Cafe;
+  cafe: CafeWithDistance;
   liked: boolean;
   onToggleLike: () => void;
   onPress: () => void;
@@ -22,9 +22,12 @@ export default function CafeCard({ cafe, liked, onToggleLike, onPress, style }: 
         <Text style={styles.name} numberOfLines={1}>
           {cafe.name}
         </Text>
-        <Text style={styles.address} numberOfLines={1}>
-          {cafe.address}
-        </Text>
+        <View style={styles.addressRow}>
+          <Text style={styles.address} numberOfLines={1}>
+            {cafe.address}
+          </Text>
+          {cafe.km != null && <Text style={styles.distance}>· {cafe.km.toFixed(1)} km</Text>}
+        </View>
         <View style={styles.badge}>
           <Text style={styles.badgeText}>★ {cafe.rating}</Text>
         </View>
@@ -56,7 +59,9 @@ const styles = StyleSheet.create({
   avatarText: { color: '#fff', fontSize: 24, fontWeight: '700' },
   info: { flex: 1, gap: 2 },
   name: { fontSize: 18, fontWeight: '600', color: colors.ink },
-  address: { color: colors.mute },
+  addressRow: { flexDirection: 'row', gap: 4 },
+  address: { color: colors.mute, flexShrink: 1 },
+  distance: { color: colors.mute },
   badge: {
     alignSelf: 'flex-start',
     marginTop: 4,
