@@ -28,6 +28,7 @@ export type RootStackParamList = {
 // Bottom tabs; the Explore tab holds the stack above
 export type TabParamList = {
   Explore: NavigatorScreenParams<RootStackParamList>;
+  Map: undefined;
   Favorites: undefined;
   Profile: undefined;
 };
