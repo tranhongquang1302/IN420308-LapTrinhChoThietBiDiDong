@@ -6,7 +6,7 @@ import type { RootStackParamList } from '../types';
 
 type DetailProps = NativeStackScreenProps<RootStackParamList, 'Detail'>;
 
-export default function DetailScreen({ route }: DetailProps) {
+export default function DetailScreen({ route, navigation }: DetailProps) {
   // Read the param sent by navigation.navigate('Detail', { cafe })
   const { cafe } = route.params;
   const { isFavorite, toggle } = useFavorites();
@@ -27,8 +27,21 @@ export default function DetailScreen({ route }: DetailProps) {
           </View>
         ))}
       </View>
-      <Pressable style={styles.btn} onPress={() => toggle(cafe.id)}>
-        <Text style={styles.btnText}>{liked ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}</Text>
+      <Pressable
+        accessibilityRole="button"
+        style={styles.btn}
+        onPress={() => navigation.navigate('Booking', { cafe })}
+      >
+        <Text style={styles.btnText}>Đặt bàn</Text>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        style={[styles.btn, styles.secondaryButton]}
+        onPress={() => toggle(cafe.id)}
+      >
+        <Text style={[styles.btnText, styles.secondaryText]}>
+          {liked ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}
+        </Text>
       </Pressable>
     </ScrollView>
   );
@@ -56,4 +69,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   btnText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  secondaryButton: { marginTop: 0, backgroundColor: '#e8f1ff' },
+  secondaryText: { color: colors.brand },
 });

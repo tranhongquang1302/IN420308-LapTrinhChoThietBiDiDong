@@ -34,6 +34,7 @@ export interface Booking {
 export type RootStackParamList = {
   Home: undefined;
   Detail: { cafe: Cafe };
+  Booking: { cafe: Cafe };
 };
 
 // Bottom tabs; the Explore tab holds the stack above

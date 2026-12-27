@@ -10,7 +10,12 @@ interface ChipProps {
 // Small toggle button used for filters and sorting
 export default function Chip({ label, active, onPress }: ChipProps) {
   return (
-    <Pressable onPress={onPress} style={[styles.chip, active && styles.active]}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={active === undefined ? undefined : { selected: active }}
+      onPress={onPress}
+      style={[styles.chip, active && styles.active]}
+    >
       <Text style={[styles.text, active && styles.textActive]}>{label}</Text>
     </Pressable>
   );

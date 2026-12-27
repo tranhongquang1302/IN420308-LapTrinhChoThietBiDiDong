@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Text } from 'react-native';
+import BookingScreen from '../screens/BookingScreen';
 import DetailScreen from '../screens/DetailScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -11,7 +12,7 @@ import type { RootStackParamList, TabParamList } from '../types';
 const Tab = createBottomTabNavigator<TabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-// Stack inside the first tab: list -> detail
+// Stack inside the first tab: list -> detail -> booking
 function ExploreStack() {
   return (
     <Stack.Navigator>
@@ -21,6 +22,7 @@ function ExploreStack() {
         component={DetailScreen}
         options={({ route }) => ({ title: route.params.cafe.name })}
       />
+      <Stack.Screen name="Booking" component={BookingScreen} options={{ title: 'Đặt bàn' }} />
     </Stack.Navigator>
   );
 }
