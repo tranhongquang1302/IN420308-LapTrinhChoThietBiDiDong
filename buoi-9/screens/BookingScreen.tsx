@@ -16,6 +16,7 @@ import BookingDateTimeInput from '../components/BookingDateTimeInput';
 import Chip from '../components/Chip';
 import ConfirmModal from '../components/ConfirmModal';
 import { useBookings } from '../context/BookingsContext';
+import { useToast } from '../context/ToastContext';
 import { colors, radius, space } from '../theme';
 import type { RootStackParamList } from '../types';
 import { validateBooking } from '../utils/validate';
@@ -44,6 +45,7 @@ function Field({ label, error, children }: FieldProps) {
 export default function BookingScreen({ route, navigation }: BookingProps) {
   const { cafe } = route.params;
   const { add } = useBookings();
+  const toast = useToast();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [guests, setGuests] = useState(2);
@@ -82,6 +84,7 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
       note: note.trim(),
       remind,
     });
+    toast.show(`Đã đặt bàn tại ${cafe.name}`);
     navigation.goBack();
   }
 
