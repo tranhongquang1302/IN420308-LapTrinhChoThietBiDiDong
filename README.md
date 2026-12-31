@@ -14,3 +14,4 @@ Repository lưu trữ các bài thực hành học phần **IN420308 - Lập tr�
 | Buổi 6 | Hiển thị tiến độ — Tải theo trang, SkeletonCard, ProgressBar & FeaturedCarousel | [`buoi-6/`](./buoi-6) |
 | Buổi 7 | Định vị và bản đồ — Quyền vị trí, khoảng cách, sắp xếp gần nhất & bản đồ quán | [`buoi-7/`](./buoi-7) |
 | Buổi 8 | Thu thập đầu vào từ người dùng — Form đặt bàn, kiểm tra dữ liệu & lịch đặt | [`buoi-8/`](./buoi-8) |
+| Buổi 9 | Màn hình Modal — ConfirmModal, ToastContext, ActionSheet & Alert.alert | [`buoi-9/`](./buoi-9) |
