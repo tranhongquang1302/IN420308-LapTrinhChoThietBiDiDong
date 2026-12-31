@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 interface FavoritesContextValue {
   ids: string[];
   toggle: (id: string) => void;
+  clear: () => void;
   isFavorite: (id: string) => boolean;
 }
 
@@ -18,12 +19,16 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     );
   }
 
+  function clear() {
+    setIds([]);
+  }
+
   function isFavorite(id: string) {
     return ids.includes(id);
   }
 
   return (
-    <FavoritesContext.Provider value={{ ids, toggle, isFavorite }}>
+    <FavoritesContext.Provider value={{ ids, toggle, clear, isFavorite }}>
       {children}
     </FavoritesContext.Provider>
   );
