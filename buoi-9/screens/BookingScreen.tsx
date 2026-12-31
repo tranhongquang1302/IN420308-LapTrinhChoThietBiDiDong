@@ -14,6 +14,7 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import BookingDateTimeInput from '../components/BookingDateTimeInput';
 import Chip from '../components/Chip';
+import ConfirmModal from '../components/ConfirmModal';
 import { useBookings } from '../context/BookingsContext';
 import { colors, radius, space } from '../theme';
 import type { RootStackParamList } from '../types';
@@ -50,19 +51,27 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
   const [note, setNote] = useState('');
   const [remind, setRemind] = useState(true);
   const [submittedAt, setSubmittedAt] = useState<number | null>(null);
+  const [confirming, setConfirming] = useState(false);
   const saved = useRef(false);
 
   const form = { name, phone, when };
   const errors = submittedAt === null ? {} : validateBooking(form, submittedAt);
 
-  function submit() {
+  function onSubmit() {
     if (saved.current) return;
 
     const now = Date.now();
     setSubmittedAt(now);
     if (Object.keys(validateBooking(form, now)).length > 0) return;
 
+    setConfirming(true);
+  }
+
+  function onConfirm() {
+    if (saved.current) return;
+
     saved.current = true;
+    setConfirming(false);
     add({
       id: route.key,
       cafe,
@@ -145,10 +154,18 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
             onValueChange={setRemind}
           />
         </View>
-        <Pressable accessibilityRole="button" style={styles.button} onPress={submit}>
+        <Pressable accessibilityRole="button" style={styles.button} onPress={onSubmit}>
           <Text style={styles.buttonText}>Đặt bàn</Text>
         </Pressable>
       </ScrollView>
+      <ConfirmModal
+        visible={confirming}
+        title="Xác nhận đặt bàn"
+        message={`Đặt bàn cho ${guests} người tại ${cafe.name} lúc ${when.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}?`}
+        confirmLabel="Đặt bàn"
+        onConfirm={onConfirm}
+        onCancel={() => setConfirming(false)}
+      />
     </KeyboardAvoidingView>
   );
 }
